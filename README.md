@@ -31,16 +31,6 @@ Posts older than two years show a "steps may have changed" line. Add `evergreen:
 
 Access via: [http://localhost:4000/](http://localhost:4000/)
 
-If you would like to run without using the `github-pages` gem, update your Gemfile to the following:
-
-```
-source 'https://rubygems.org'
-gem 'jekyll-redirect-from'
-gem 'jekyll-watch'
-gem 'kramdown'
-gem 'kramdown-parser-gfm'
-```
-
 ---
 
 ### Copyright and license
