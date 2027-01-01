@@ -19,7 +19,7 @@ didalam kompetisi ini ada 3 kategori yang akan di adakan yaitu:
     - _(soal soal windows server bisa dilihat [disini](/assets/media/docs/idn_soal_windows_server_2017.pdf))_
 
 
-![jadwal competition]({{ site.img_url }}/2017-08-13/idncompetition.png)
+![jadwal competition]({{ site.img_url }}/2017-08-13/idncompetition.webp){: width="579" height="819"}
 
 ---
 
@@ -34,7 +34,7 @@ kompetisi bagian windows server ini berakhir pada pukul 10:00 WIB malam, dan pen
 
 berikut hasil nilai untuk bagian windows server
 
-![jadwal competition]({{ site.img_url }}/2017-08-13/idn_windows_server_result.png)
+![jadwal competition]({{ site.img_url }}/2017-08-13/idn_windows_server_result.webp){: width="1280" height="721"}
 
 dan yahh, pastinya kompetisi akan di lanjutkan minggu depannya lagi :)
 

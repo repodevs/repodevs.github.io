@@ -88,7 +88,7 @@ Installer Output
 Sekarang netdata sudah berhasil di install, sekarang kita bisa lihat hasilnya di ```http://YOUR_SERVER_ADDRESS:19999```
 
 
-### Custom Configuration
+## Custom Configuration
 
 Setelah selesai melakukan penginstalan dan aplikasi sudah berjalan, kita akan mencoba melakukan custom konfigurasi.
 
@@ -144,7 +144,7 @@ hilangkan tanda ```#``` di depan ```history``` dan rubah value nya menjadi ```14
 
 simpan dan keluar setelah melakukan perubahan.
 
-### Mengaktifkan Kernel Same-page Merging atau KSM
+## Mengaktifkan Kernel Same-page Merging atau KSM
 
 Dengan mengaktifkan fitur KSM ini. netdata akan meningkan optimasi dan mengurangi penggunaan RAM antara 40-60%.
 

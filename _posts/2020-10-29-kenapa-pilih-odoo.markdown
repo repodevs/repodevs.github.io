@@ -27,7 +27,7 @@ Ngomongin tentang Odoo kita pasti tidak jauh dengan ERP. ada 2 jenis tipe sebuah
 - **Easily Integrate with Third-party.** - Odoo sangat mudah diintegrasikan dengan aplikasi pihak ketiga jika diperlukan, misal anda memerlukan aplikasi CRM yang otomatis mengirimkan SMS atau WhatsApp kepada pelanggan Anda tanpa perlu *bolak-balik* pindah aplikasi. Semua bisa menjadi satu didalam Odoo.
 - **Proven Product.** - Odoo telah digunakan lebih dari 5 juta orang diseluruh dunia, dan terus bertambah setiap harinya.
 
-![Odoo vs Aplikasi Bisnis lainnya. *Gambar dari Odoo.*]({{ site.img_url }}/2020-10-29/odoo_comparison.png)
+![Odoo vs Aplikasi Bisnis lainnya. *Gambar dari Odoo.*]({{ site.img_url }}/2020-10-29/odoo_comparison.webp){: width="445" height="330"}
 
 Odoo vs Aplikasi Bisnis lainnya. *Gambar dari Odoo.*
 

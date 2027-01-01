@@ -7,6 +7,7 @@
 @font-face{font-family:"Mono Fallback";src:local("Menlo"),local("Consolas"),local("Liberation Mono"),local("Courier New");font-stretch:75%;size-adjust:100%}
 @font-face{font-family:"Mono Fallback";src:local("Menlo"),local("Consolas"),local("Liberation Mono"),local("Courier New");font-stretch:87.5%;size-adjust:108.3%}
 @font-face{font-family:"Mono Fallback";src:local("Menlo Bold"),local("Consolas Bold"),local("Liberation Mono Bold"),local("Courier New Bold");font-stretch:112.5%;font-weight:800;size-adjust:125%}
+@font-face{font-family:"Sans Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:102.2%}
 
 /* ---------- tokens ---------- */
 :root{
@@ -21,7 +22,7 @@
   --bar:44px;
   --gut:clamp(20px,5vw,72px);
   --mono:"Martian Mono","Mono Fallback",ui-monospace,monospace;
-  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --sans:"Instrument Sans","Sans Fallback",system-ui,sans-serif;
 }
 
 *,*::before,*::after{box-sizing:border-box}

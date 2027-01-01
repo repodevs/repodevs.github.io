@@ -22,7 +22,8 @@ layout: default
       <p class="aged">{% if page.lang == 'en' %}Written in {{ written }}, so some steps may have changed.{% else %}Ditulis tahun {{ written }}, langkahnya mungkin sudah berubah.{% endif %}</p>
       {%- endif %}
       <div class="post" id="text">
-{{ content }}
+{%- comment %} Every image loads lazily, except the first, which may be on the first screen {% endcomment %}
+{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' | replace_first: '<img loading="lazy" decoding="async" ', '<img ' }}
       </div>
       <nav class="turn" aria-label="More posts">
         {%- if page.previous and page.previous.hidden != true %}

@@ -14,6 +14,9 @@ My personal page, built with Jekyll and GitHub Pages. It started from [Jekyll-Un
 | Posts | `_posts/`, with the time zone in the date: `2026-03-18 00:30:00 +0700` |
 
 A post with `hidden: true` keeps its URL but is left out of the home page and the sitemap.
+Save images as WebP, at most 1472 px wide, and give their size so the page does not jump while loading:
+`![What it shows]({{ site.img_url }}/2026-03-18/1.webp){: width="1200" height="600"}`
+
 Posts older than two years show a "steps may have changed" line. Add `evergreen: true` to a post that does not need it.
 
 ---

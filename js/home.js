@@ -12,7 +12,7 @@
   };
   addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', mark);
-  mark();
+  if (location.hash) addEventListener('load', mark);
 
   /* ---------- posts: grep ---------- */
   const q = $('#q'), rows = $$('#tree li'), years = $$('.year'), chips = $$('.chips button');
@@ -41,7 +41,6 @@
   };
   q.addEventListener('input', grep);
   for (const c of chips) c.addEventListener('click', () => { q.value = q.value === c.dataset.tag ? '' : c.dataset.tag; grep(); });
-  grep();
 
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && q.value) { q.value = ''; grep(); return; }
@@ -57,7 +56,9 @@
     "def action_sip(self): self.ensure_one() self.level -= 1 if self.is_empty: self.action_pour() return True ").replace(/ +/g, ' ');
   const INK = SRC.replace(/ /g, '');
   const MAX = 5, CW = 8, CH = 13;
-  let W, H, cols, rowsN, g, level = MAX, shown = still.matches ? MAX : 0, wind = 0, aim = 0, visible = true, last = 0, raf = 0;
+  /* The glass only changes while it fills or empties, so it is drawn once and reused */
+  const cup = document.createElement('canvas'), gtx = cup.getContext('2d');
+  let W, H, cols, g, drawn = -1, level = MAX, shown = still.matches ? MAX : 0, wind = 0, aim = 0, visible = true, last = 0, last0 = 0, raf = 0, ready = false;
 
   const hash = (x, y) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967295; };
   const noise = (x, y) => {
@@ -68,30 +69,43 @@
   };
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
   const AMBER = [255, 184, 88], EMBER = [196, 66, 26], PINK = [255, 92, 147], SKY = [143, 216, 238], DEEP = [58, 142, 166];
-  const css = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a.toFixed(2)})`;
+  /* Colors are rounded to a small set and remembered, because building thousands of strings per frame is slow */
+  const shades = new Map();
+  const css = (c, a) => {
+    const r = c[0] >> 3, g8 = c[1] >> 3, b = c[2] >> 3, o = Math.round(a * 20), key = r << 15 | g8 << 10 | b << 5 | o;
+    let s = shades.get(key);
+    if (!s) shades.set(key, s = `rgba(${r << 3 | 4},${g8 << 3 | 4},${b << 3 | 4},${o / 20})`);
+    return s;
+  };
 
   function size() {
     const r = hero.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
     cv.width = W * d; cv.height = H * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    cols = Math.ceil(W / CW); rowsN = Math.ceil(H / CH);
+    cols = Math.ceil(W / CW);
     const small = W <= 720;
     const h = small ? 15 : Math.max(17, Math.min(25, Math.round(H * .34 / CH)));
     const cx = Math.round((small ? .5 : .76) * W / CW), base = Math.round((H - (small ? 112 : Math.max(112, H * .15))) / CH);
     g = { small, h, cx, base, top: base - h, rt: Math.round(h * .74), rb: Math.round(h * .55),
       clear: small ? Math.ceil(($('.manifest').getBoundingClientRect().bottom - r.top) / CH) + 2 : 0 };
+    /* Only the area of the glass and its saucer */
+    g.x = (cx - g.rt - 5) * CW; g.y = g.top * CH; g.d = d;
+    cup.width = Math.ceil((g.rt * 2 + 11) * CW * d); cup.height = Math.ceil((h + 3) * CH * d);
+    gtx.setTransform(d, 0, 0, d, -g.x * d, -g.y * d);
+    drawn = -1;
     const s = hero.style;
     s.setProperty('--gx', cx * CW + 'px'); s.setProperty('--gy', (g.top + h / 2) * CH + 'px');
     s.setProperty('--sx', cx * CW + 'px'); s.setProperty('--sy', (base + 2) * CH + 4 + 'px');
   }
 
+  const pen = on => { on.font = `500 11px "Martian Mono","Mono Fallback",monospace`; on.textAlign = 'center'; on.textBaseline = 'middle'; };
+
   function draw(t) {
     ctx.clearRect(0, 0, W, H);
-    ctx.font = `500 11px "Martian Mono","Mono Fallback",monospace`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    pen(ctx);
     const put = (ch, c, r, col, a) => { ctx.fillStyle = css(col, a); ctx.fillText(ch, c * CW + CW / 2, r * CH + CH / 2); };
-    const { h, cx, base, top, rt, rb, small } = g;
+    const { h, cx, top, rt, small } = g;
     const rise = Math.floor(t * 2.2);
     const surf = top + 2 + (h - 4) * (1 - shown / MAX);
 
@@ -118,7 +132,16 @@
       }
     }
 
-    /* glass */
+    if (Math.abs(shown - drawn) > .004) glass();
+    ctx.drawImage(cup, g.x, g.y, cup.width / g.d, cup.height / g.d);
+  }
+
+  function glass() {
+    drawn = shown;
+    gtx.clearRect(g.x, g.y, W, H);
+    pen(gtx);
+    const put = (ch, c, r, col, a) => { gtx.fillStyle = css(col, a); gtx.fillText(ch, c * CW + CW / 2, r * CH + CH / 2); };
+    const { h, cx, base, top, rt, rb } = g, surf = top + 2 + (h - 4) * (1 - shown / MAX);
     for (let r = top; r <= base; r++) {
       const k = (r - top) / h, half = rt + (rb - rt) * k, ribbed = k > .2 && k < .93;
       for (let c = Math.ceil(cx - half); c <= cx + half; c++) {
@@ -141,24 +164,33 @@
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    if (now - last < 45) return;
+    if (now - last < (g.small ? 80 : 50)) return;
     last = now;
-    shown += (level - shown) * .07;
-    wind += (aim - wind) * .05;
+    const step = Math.min(3, (now - last0) / 45 || 1); last0 = now;
+    shown += (level - shown) * (1 - .93 ** step);
+    wind += (aim - wind) * (1 - .95 ** step);
     draw(now / 1000);
   }
   const play = () => {
+    if (!ready) return;
     cancelAnimationFrame(raf); raf = 0;
     if (still.matches) { shown = level; draw(12); }
     else if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   };
-  size(); play();
-  new ResizeObserver(() => { size(); if (!raf) draw(12); }).observe(hero);
+  /* Measure and pour once the page itself has finished loading, so the text is never held up */
+  const begin = () => (window.requestIdleCallback || setTimeout)(() => { ready = true; size(); sip.hidden = false; play(); }, { timeout: 1500 });
+  document.readyState === 'complete' ? begin() : addEventListener('load', begin);
+  let seen = '';
+  new ResizeObserver(([e]) => {
+    const now = e.contentRect.width + 'x' + e.contentRect.height;
+    if (ready && seen !== now) { size(); if (!raf) draw(12); }
+    seen = now;
+  }).observe(hero);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; play(); }).observe(hero);
   document.addEventListener('visibilitychange', play);
   still.addEventListener('change', play);
-  document.fonts?.ready.then(() => { if (!raf) draw(12); });
-  hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim = Math.max(-1, Math.min(1, (e.clientX - g.cx * CW) / W * 2)); });
+  document.fonts?.ready.then(() => { drawn = -1; if (!raf && ready) draw(12); });
+  hero.addEventListener('pointermove', e => { if (ready && e.pointerType === 'mouse') aim = Math.max(-1, Math.min(1, (e.clientX - g.cx * CW) / W * 2)); });
   hero.addEventListener('pointerleave', () => { aim = 0; });
 
   $('#sip').addEventListener('click', () => {

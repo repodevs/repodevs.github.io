@@ -25,7 +25,7 @@ redirect_from:
   ],
 }</div>
   </div>
-  <div class="sip">
+  <div class="sip" hidden>
     <button type="button" id="sip" aria-label="Sip the tea">glass.action_sip()</button>
     <output id="left" for="sip"># 5 sips left</output>
   </div>
@@ -52,7 +52,7 @@ redirect_from:
     <div class="chips" role="group" aria-label="Filter by tag">
       {%- for chip in chips limit: 6 %}
       {%- assign c = chip | split: ":" %}
-      <button type="button" data-tag="{{ c[1] | downcase }}">{{ c[1] }} <i>{{ c[0] | minus: 1000 }}</i></button>
+      <button type="button" data-tag="{{ c[1] | downcase }}" aria-pressed="false">{{ c[1] }} <i>{{ c[0] | minus: 1000 }}</i></button>
       {%- endfor %}
     </div>
     <p class="count" id="count" role="status">{{ posts | size }} posts</p>
