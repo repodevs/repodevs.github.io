@@ -1,150 +1,146 @@
 # Everything on /uses/. "peek: 1" to "peek: 5" picks the items shown on the home page, in order.
 # Optional keys: url, note, link (text + url after the note), affiliate, retired, peek
+# After an update, change "updated" in uses.html too.
 
-- key: gears
+- key: gear
   column: 1
-  about: "Computer, monitors and audio"
+  about: Computer, desk and audio
   tools:
-    - name: "MacBook Pro 14″ M1 Pro"
+    - name: MacBook Pro 14″ M1 Pro
       url: https://s.shopee.co.id/8KgSlT9jmA
-      note: "10-core CPU, 16-core GPU, 1TB, silver"
+      note: 10-core CPU, 16-core GPU, 1TB, silver
       affiliate: true
-    - name: "Xiaomi Monitor A27Ui"
-      note: "4K with USB-C charging. Cheaper than the competition"
-    - name: "iPad Mini 6"
+    - name: Xiaomi Monitor A27Ui
+      note: 4K with USB-C charging. Cheaper than the competition
+    - name: Keychron K2
+      note: Wireless mechanical keyboard
+    - name: Magic Mouse 2
+      note: Black
+    - name: Custom desk
+      note: 120 x 70 cm, 70 cm high
+    - name: iPad Mini 6
       url: https://s.shopee.co.id/5VMHOg6EwE
-      note: "WiFi 256GB, starlight"
+      note: WiFi 256GB, starlight
+      link: {text: With an Apple Pencil 2, url: "https://s.shopee.co.id/9AFZlTGiAw", affiliate: true}
       affiliate: true
-    - name: "Apple Pencil 2"
-      url: https://s.shopee.co.id/9AFZlTGiAw
-      affiliate: true
-    - name: "NODX Spark Prime 100W"
+    - name: NODX Spark Prime 100W
       url: https://s.shopee.co.id/8AN2ZhaZPs
+      note: Fast charger
+      link: {text: "With a braided 240W cable, 2m", url: "https://s.shopee.co.id/5ffhb9ngiA", affiliate: true}
       affiliate: true
-    - name: "NODX USB-C cable"
-      url: https://s.shopee.co.id/5ffhb9ngiA
-      note: "Braided, 240W, 2m"
-      affiliate: true
-    - name: "HUAWEI FreeBuds 5i"
+    - name: HUAWEI FreeBuds 5i
       url: https://s.shopee.co.id/8UzsyWlvL4
-      note: "The battery life is great"
+      note: The battery life is great
       affiliate: true
-    - name: "Sony MDR-XB55AP"
-      note: "As the name says, it has extra bass"
-    - name: "EarPods USB-C"
-      note: "Surprisingly, the microphone is really good"
+    - name: Sony MDR-XB55AP
+      note: As the name says, it has extra bass
+    - name: EarPods USB-C
+      note: Surprisingly, the microphone is really good
       peek: 4
-    - name: "Dell P2721Q"
-      url: https://s.shopee.co.id/7AUVODvotZ
-      note: "Started flickering in 3 years"
-      affiliate: true
+    - name: Dell P2721Q
+      note: Started flickering in 3 years
       retired: true
-    - name: "Xiaomi Curved 34″"
-      url: https://s.shopee.co.id/803cN6itA0
-      note: "Turned into a lightsaber in 3 years"
-      affiliate: true
+    - name: Xiaomi Curved 34″
+      note: Turned into a lightsaber in 3 years
       retired: true
       peek: 5
 
 - key: captures
   column: 1
-  about: "Cameras and microphones"
+  about: Cameras and microphones
   tools:
-    - name: "iPhone 16 Pro"
-      note: "Desert titanium, 256GB"
-    - name: "Canon EOS M5"
+    - name: iPhone 16 Pro
+      note: Desert titanium, 256GB
+    - name: Canon EOS M5
       url: https://s.shopee.co.id/7Knvapavic
       affiliate: true
-    - name: "DJI Osmo Action 4"
+    - name: DJI Osmo Action 4
       url: https://s.shopee.co.id/30ewQwkfC7
-      note: "Adventure Combo"
+      note: Adventure Combo
       affiliate: true
-    - name: "DJI Mic 2"
+    - name: DJI Mic 2
       url: https://s.shopee.co.id/4VTkDroBJS
-      note: "Shadow black, TX only"
+      note: Shadow black, TX only
       affiliate: true
-    - name: "iPhone XR"
-      note: "Black, 128GB"
-      retired: true
 
 - key: crafting
   column: 2
-  about: "Software and services"
+  about: Software and services
   tools:
-    - name: "Zed"
+    - name: Zed
       url: https://zed.dev/
-      note: "My new editor. Fast and GPU-accelerated, but the extension ecosystem is limited and symlink workflows need help"
-      link: {text: "I wrote about tweaking it", url: /2026/03/setup-odoo-development-using-zed-and-odools/}
+      note: My new editor. Fast and GPU-accelerated, but the extension ecosystem is limited and symlink workflows need help
+      link: {text: I wrote about tweaking it, url: /2026/03/setup-odoo-development-using-zed-and-odools/}
       peek: 1
-    - name: "VSCode"
+    - name: VSCode
       url: https://code.visualstudio.com/
-      note: "Great extensions. So resource-greedy it makes my MacBook hot"
+      note: Great extensions. So resource-greedy it makes my MacBook hot
       peek: 2
-    - name: "Vim"
+    - name: Vim
       url: https://www.vim.org/
-    - name: "Kitty"
+    - name: Kitty
       url: https://github.com/kovidgoyal/kitty
-      note: "Makes good use of Apple Silicon GPUs"
-    - name: "Tmux"
+      note: Lighter than iTerm, and it runs on the GPU
+    - name: Tmux
       url: https://github.com/tmux/tmux
-      note: "The best terminal multiplexer :)"
+      note: The best terminal multiplexer :)
       peek: 3
-    - name: "Homebrew"
+    - name: Homebrew
       url: https://brew.sh/
-    - name: "Apple containers"
+    - name: Apple containers
       url: https://github.com/apple/container
-      note: "Docker alternative, still under heavy development. Not for production yet"
-    - name: "GitLab"
+      note: Docker alternative, still under heavy development. Not for production yet
+    - name: GitHub
+      url: https://github.com/repodevs
+      note: Personal projects and open source
+    - name: GitLab
       url: https://gitlab.com/repodevs
-    - name: "ClickUp"
+      note: Code and CI at work
+    - name: ClickUp
       url: https://clickup.com/
-    - name: "Clockify"
+      note: Tasks at work
+    - name: Clockify
       url: https://clockify.me/
-    - name: "Ms Teams"
-      note: "I hate this software so much, actually. Work requires it"
-    - name: "iTerm"
+      note: Time tracking
+    - name: Notion
+      url: https://www.notion.so/
+    - name: Ms Teams
+      note: Runs hot during meetings, but work needs it
+    - name: iTerm
       url: https://iterm2.com/
-      note: "Good for terminal-based workflows"
+      note: Served me well until I moved to Kitty
       retired: true
 
-- key: coding
+- key: stack
   column: 3
-  about: "Languages and frameworks"
+  about: What I work with besides Python and Odoo
   tools:
-    - name: "Python"
-      url: https://www.python.org/
-    - name: "Odoo"
-      url: https://www.odoo.com/
-    - name: "Django"
-      url: https://www.djangoproject.com/
-    - name: "NestJS"
-      url: https://nestjs.com/
+    - name: PostgreSQL
+      url: https://www.postgresql.org/
+      note: The database behind every Odoo
+    - name: Redis
+      url: https://redis.io/
+    - name: Docker
+      url: https://www.docker.com/
+    - name: Kubernetes
+      url: https://kubernetes.io/
+    - name: Kibana
+      url: https://www.elastic.co/kibana
+      note: Logs and monitoring
+    - name: Metabase
+      url: https://www.metabase.com/
+      note: Dashboards and reports
 
 - key: vibes
   column: 3
-  about: "AI tools for research and productivity"
+  about: AI tools I use now
   tools:
-    - name: "VSCode Insiders"
-      url: https://code.visualstudio.com/insiders
-      note: "With Kiro system agent instructions"
-    - name: "Kiro"
-      url: https://kiro.dev/
-    - name: "Opencode"
+    - name: Claude
+      url: https://claude.ai/
+    - name: Opencode
       url: https://opencode.ai/
-    - name: "Perplexity"
-      url: https://perplexity.ai/browser/claim/0IQVQLGFWT
-      note: "Mobile app, web and Comet"
-      affiliate: true
-    - name: "Gemini"
+      note: Coding agent in the terminal
+    - name: Gemini
       url: https://gemini.google.com/
-    - name: "ChatGPT"
+    - name: ChatGPT
       url: https://chatgpt.com/
-    - name: "Firebase Studio"
-      url: https://firebase.studio/
-    - name: "n8n"
-      url: https://github.com/n8n-io/n8n
-      note: "Self-hosted"
-    - name: "Notion"
-      url: https://www.notion.so/
-    - name: "GitHub"
-      url: https://github.com/repodevs
