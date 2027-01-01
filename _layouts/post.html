@@ -16,6 +16,11 @@ layout: default
       </ul>
     </div>
     <div>
+      {%- assign written = page.date | date: "%Y" %}
+      {%- assign age = site.time | date: "%Y" | minus: written %}
+      {%- if age > 2 and page.evergreen != true %}
+      <p class="aged">{% if page.lang == 'en' %}Written in {{ written }}, so some steps may have changed.{% else %}Ditulis tahun {{ written }}, langkahnya mungkin sudah berubah.{% endif %}</p>
+      {%- endif %}
       <div class="post" id="text">
 {{ content }}
       </div>

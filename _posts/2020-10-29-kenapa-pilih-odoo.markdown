@@ -3,6 +3,7 @@ title:  "Kenapa pilih Odoo?"
 date:   2020-10-29 20:14:33 +0700
 categories: [odoo]
 tags: [python, odoo]
+evergreen: true
 ---
 
 Simpelnya, Odoo itu kayak Swiss Army Knife-nya dunia ERP, satu tools buat semua kebutuhan bisnis lo, mulai dari sales, inventory, accounting, sampe e-commerce jadi satu. Yang bikin keren, dia open source jadi gratis (ga kayak SAP atau Oracle yang bikin kantong jebol), web-based jadi bisa diakses dari mana aja pake HP sekalipun, plus modular jadi tinggal install yang lo butuhin aja. Dari sisi teknis, dia pake Python sama PostgreSQL yang udah proven, arsitekturnya pake MVC yang rapih,cuma butuh beberapa baris kode Python & XML udah bisa bikin aplikasi lengkap karena semua "magic"-nya udah di-handle sama framework-nya.

@@ -14,6 +14,7 @@ My personal page, built with Jekyll and GitHub Pages. It started from [Jekyll-Un
 | Posts | `_posts/`, with the time zone in the date: `2026-03-18 00:30:00 +0700` |
 
 A post with `hidden: true` keeps its URL but is left out of the home page and the sitemap.
+Posts older than two years show a "steps may have changed" line. Add `evergreen: true` to a post that does not need it.
 
 ---
 

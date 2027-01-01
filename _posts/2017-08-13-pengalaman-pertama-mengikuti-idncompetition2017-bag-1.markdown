@@ -3,6 +3,7 @@ title:  "Pengalaman pertama mengikuti IDNCOMPETITION2017 - Bag I"
 date: 2017-08-13 20:00
 categories: [competition]
 tags: [competition, sysadmin, servering]
+evergreen: true
 ---
 
 Beberapa waktu yang lalu [ID-Networkers](http://idn.id){:target="_blank" rel="nofollow"} atau biasa disebut dengan nama IDN, mengadakan sebuah kompetisi yang diberi nama [idncompetition2017](https://www.facebook.com/hashtag/idncompetition2017){:target="_blank" rel="nofollow"}
