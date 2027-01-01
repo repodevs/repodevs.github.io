@@ -143,6 +143,7 @@
 .turn a:hover{text-decoration:underline}
 .turn .next{grid-column:2;text-align:right}
 .comments{margin-top:56px}
+.wait{margin-top:16px;color:var(--haze);font-size:1rem}
 
 /* ---------- code blocks: frame and buttons come from js/post.js ---------- */
 .code{display:grid;grid-template-columns:minmax(0,1fr);background:#0b2a36}
@@ -225,7 +226,7 @@ footer{padding:72px var(--gut) 48px;color:var(--haze);font-size:.9375rem}
   .peek li{grid-template-columns:1fr}
 }
 @media print{
-  .hero canvas,.sip,.comments,.turn,.code-bar{display:none}
+  .hero canvas,.sip,.comments,.wait,.turn,.code-bar{display:none}
   body{background:#fff;color:#000}
   .entry h1,.home h2{text-shadow:none}
   .post a,.post code,.post pre code,.highlight span,.prompt{color:#000}
