@@ -1,6 +1,6 @@
 ---
 title:  "Odoo Arsitektur"
-date:   2020-10-30 20:14:33
+date:   2020-10-30 20:14:33 +0700
 categories: [odoo]
 tags: [python, odoo]
 ---

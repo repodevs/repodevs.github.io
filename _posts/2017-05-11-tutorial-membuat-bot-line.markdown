@@ -1,6 +1,6 @@
 ---
 title:  "Tutorial Membuat BOT LINE"
-date:   2017-05-11 16:30:00
+date:   2017-05-11 16:30:00 +0700
 categories: [python]
 tags: [python, bot]
 ---

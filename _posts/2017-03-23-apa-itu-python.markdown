@@ -1,6 +1,6 @@
 ---
 title:  "Apa Itu Python ?"
-date:   2017-03-23 20:14:33
+date:   2017-03-23 20:14:33 +0700
 categories: [python]
 tags: [python]
 ---

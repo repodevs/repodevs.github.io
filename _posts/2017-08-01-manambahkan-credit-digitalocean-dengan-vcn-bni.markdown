@@ -2,7 +2,7 @@
 title:  "Menambah Credit Digital Ocean dengan VCN BNI"
 date: 2017-08-01 21:30
 categories: [tips]
-tags: [paymnet, tips, digitalocean]
+tags: [payment, tips, digitalocean]
 ---
 
 Halo DO fans, pernah ingin melakukan penambahan credit ke digitalocean tapi tak punya saldo paypal?  

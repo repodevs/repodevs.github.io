@@ -1,6 +1,6 @@
 ---
 title:  "Posting Pertama"
-date:   2017-03-13 22:14:33
+date:   2017-03-13 22:14:33 +0700
 categories: [history]
 tags: [history]
 ---
