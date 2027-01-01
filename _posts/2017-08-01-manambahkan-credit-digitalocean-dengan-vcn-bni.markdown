@@ -18,7 +18,7 @@ yang ketiga tentunya akun digitalocean bukan akun amaz** XD
 Untuk mendapatkan VCN BNI, kita harus request terlebih dahulu.  
 Caranya, silahkan buka SMS Bankingmu, kemudian request VCN sejumlah yang kamu inginkan
 
-```sh
+```text
 REQ VCN 140445
 # KIRIM KE 3346
 ```

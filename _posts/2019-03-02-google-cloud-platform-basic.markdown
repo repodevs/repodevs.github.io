@@ -92,7 +92,7 @@ gcloud compute ssh gcelab2 --zone us-central1-c
 
 Kamu akan dapatkan sebuah _prompt_ seperti berikut
 
-```bash
+```text
 WARNING: The public SSH key file for gcloud does not exist.
 WARNING: The private SSH key file for gcloud does not exist.
 WARNING: You do not have an SSH key for gcloud.
@@ -102,14 +102,14 @@ This tool needs to create the directory
 Keys.
 ```
 
-```bash
+```text
 Do you want to continue? (Y/n)
 ```
 
 ketikan huruf **Y** untuk melanjutkan.
 dan kemudian tekan tombol **Enter** pada keyboard didalam _prompt_ berikut
 
-```bash
+```text
 Generating public/private rsa key pair.
 Enter passphrase (empty for no passphrase)
 ```
@@ -161,7 +161,7 @@ ps auwx | grep nginx
 
 jika berhasil terinstall, akan ada _output_ kurang lebih
 
-```bash
+```text
 root      2104  0.0  0.0  91180  2960 ?     Ss  03:59  ... -g daemon on
 ; master_process on;
 www-data  2105  0.0  0.0  91544  3652 ?     S   03:59  ... worker process

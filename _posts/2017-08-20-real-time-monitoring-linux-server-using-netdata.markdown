@@ -48,7 +48,7 @@ $ sudo ./netdata-installer.sh
 
 akan ada contoh output seperti berikut:
 
-```bash
+```text
 Installer Output
 . . .
   It will be installed at these locations:
@@ -73,7 +73,7 @@ $ sudo ./netdata-installer.sh --install /opt
 Jika target folder penginstalan sudah benar, tekan ```ENTER``` untuk melanjutkan prosess instalasi.
 setelah itu akan keluar seperti berikut
 
-```bash
+```text
 
 Installer Output
 . . .
@@ -116,7 +116,7 @@ $ sudo nano /opt/netdata/etc/netdata/netdata.conf
 
 cari parameter ```history``` pada bagian ```[global]```
 
-```bash
+```ini
 # file `/etc/netdata/netdata.conf`
 . . .   
 [global]   
@@ -130,7 +130,7 @@ cari parameter ```history``` pada bagian ```[global]```
 
 hilangkan tanda ```#``` di depan ```history``` dan rubah value nya menjadi ```14400```, sehingga konfigurasinya akan menjadi seperti ini.
 
-```bash
+```ini
 # file `/etc/netdata/netdata.conf`
 . . .   
 [global]   
@@ -213,7 +213,7 @@ setelah itu kita konfigurasi nginx kita
 $ sudo nano /etc/nginx/sites-available/default
 ```
 
-```bash
+```nginx
 upstream netdata-backend {
     server 127.0.0.1:19999;
     keepalive 64;

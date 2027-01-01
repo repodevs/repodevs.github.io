@@ -43,7 +43,7 @@ Bucket kita sekarang telah dikonfigurasi untuk Hosting static website, saatnya k
 Setelah Bucket kita terkonfigurasi untuk Hosting static website, sekarang kita upload static content kita.
 
 1. Buat sebuah file `index.html`.   
-```
+```html
     <html>
     <head>
         <title>My Website</title>

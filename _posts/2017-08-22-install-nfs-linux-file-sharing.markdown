@@ -184,7 +184,7 @@ root@slave1:/mnt/nfs/var/nfs# reboot
 
 cek hasilnya menggunakan
 
-```
+```bash
 root@slave1:/mnt/nfs/var/nfs# df -h
 Filesystem             Size  Used Avail Use% Mounted on
 udev                   477M     0  477M   0% /dev

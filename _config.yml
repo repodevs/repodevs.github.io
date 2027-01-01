@@ -24,6 +24,7 @@ defaults:
         layout: 'post'
         nav: 'posts'
         lang: 'id'
+        js: 'post'
 
 # Build settings
 destination: _site
