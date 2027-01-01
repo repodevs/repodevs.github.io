@@ -28,7 +28,7 @@ _Akses publik terhadap Bucket secara default adalah diblokir. File dari Web Cont
 7. Hilangkan centang pada pilihan _**Block all public access**_
 8. Klik **Next**
 9. Lakukan Review terhadap Bucket yang akan dibuat, kemudian klik **Create bucket**
-![Review Create Bucket]({{ site.img_url }}/2019-10-04/review-create-bucket.png)
+![Review Create Bucket]({{ site.img_url }}/2019-10-04/review-create-bucket.webp){: width="1472" height="1069"}
 10. Klik nama Bucket yang telah dibuat.   
 _Disini kita akan mengkonfigurasi bucket untuk digunakan sebagai Hosting Static Website._
 11. Klik tab **Properties**
@@ -36,14 +36,14 @@ _Disini kita akan mengkonfigurasi bucket untuk digunakan sebagai Hosting Static 
 13. Klik **Use this bucket to host a website** kemudian isikan kolom:
 - Index document: `index.html`
 14. Klik **Save**   
-![Setup S3 as Static Hosting]({{ site.img_url }}/2019-10-04/setup-s3-as-static-hosting.png)
+![Setup S3 as Static Hosting]({{ site.img_url }}/2019-10-04/setup-s3-as-static-hosting.webp){: width="1472" height="868"}
 Bucket kita sekarang telah dikonfigurasi untuk Hosting static website, saatnya kita upload web content kita.
 
 ## Upload Static Web Content ke Bucket
 Setelah Bucket kita terkonfigurasi untuk Hosting static website, sekarang kita upload static content kita.
 
 1. Buat sebuah file `index.html`.   
-```
+```html
     <html>
     <head>
         <title>My Website</title>
@@ -58,7 +58,7 @@ Setelah Bucket kita terkonfigurasi untuk Hosting static website, sekarang kita u
 3. Klik button **Upload**
 4. Klik **Add files** kemudian pilih file `index.html`
 5. Klik **Upload**
-![Upload file to s3]({{ site.img_url }}/2019-10-04/upload-file-to-s3.png)
+![Upload file to s3]({{ site.img_url }}/2019-10-04/upload-file-to-s3.webp){: width="1472" height="939"}
 
 ## Mengaktifkan Akses ke Content
 Setelah kita upload content, content tersebut secara default adalah private. ini memastikan file kita tetap aman.
@@ -69,7 +69,7 @@ Dibagian ini, kita akan mengaktifkan akses publik terhadap content kita.
 2. Pada bagian **Actions** menu, klik **Make public**
 List file yang akan dibuat publik akan munculkan.
 3. Klik **Make public**   
-![Make file as public]({{ site.img_url  }}/2019-10-04/make-file-as-public.png)
+![Make file as public]({{ site.img_url }}/2019-10-04/make-file-as-public.webp){: width="1002" height="1098"}
 That's it! static websitemu sekarang sudah bisa diakses.
 
 

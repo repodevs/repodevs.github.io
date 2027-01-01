@@ -36,7 +36,7 @@ Untuk merubah konfigurasi saya akan menggunakan text editor ```nano```, jadi pas
 root@slave1:~# apt-get install nano -y
 ```
 
-### konfigurasi Firewall pada CentOS
+## konfigurasi Firewall pada CentOS
 Disini saya akan menggunakan firewall di server (CentOS), jika firewall belum terinstall maka install terlebih dahulu
 
 ```bash
@@ -58,7 +58,7 @@ Selanjutnya buka port untuk SSH dan NFS port agar client kita bisa terhubung den
 [root@master ~]# firewall-cmd --reload
 ```
 
-### Menginstall NFS pada CentOS
+## Menginstall NFS pada CentOS
 
 lakukan install nfs dengan menjalankan perintah
 
@@ -73,7 +73,7 @@ kemudian jalankan servicenya
 [root@master ~]# systemctl start nfs-server.service
 ```
 
-### konfigurasi folder yang akan di share
+## konfigurasi folder yang akan di share
 
 Disini saya akan meng-share 2 folder, yaitu ```/home/repodevs``` dan ```/var/nfs```.
 
@@ -184,7 +184,7 @@ root@slave1:/mnt/nfs/var/nfs# reboot
 
 cek hasilnya menggunakan
 
-```
+```bash
 root@slave1:/mnt/nfs/var/nfs# df -h
 Filesystem             Size  Used Avail Use% Mounted on
 udev                   477M     0  477M   0% /dev

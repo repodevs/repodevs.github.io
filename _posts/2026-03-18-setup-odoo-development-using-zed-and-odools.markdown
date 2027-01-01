@@ -1,8 +1,9 @@
 ---
 title:  "Setup Odoo Development using Zed + OdooLS as Symlink User"
-date:   2026-03-18 00:30:00
+date:   2026-03-18 00:30:00 +0700
 categories: [odoo]
 tags: [python, odoo]
+description: Zed dan OdooLS sama-sama belum mendukung symlink by default. Di tulisan ini saya membagikan cara saya mengatasinya.
 ---
 
 Setup Odoo Development using Zed + OdooLS as Symlink User cukup challenging, mengingat kedua Tools tersebut tidak support `symlink` by default. pada tulisan ini, saya akan membagikan cara saya untuk mengatasi masalah tersebut.

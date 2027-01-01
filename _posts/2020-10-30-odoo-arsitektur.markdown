@@ -1,8 +1,9 @@
 ---
 title:  "Odoo Arsitektur"
-date:   2020-10-30 20:14:33
+date:   2020-10-30 20:14:33 +0700
 categories: [odoo]
 tags: [python, odoo]
+evergreen: true
 ---
 
 Di artikel sebelumnya kita telah membahas kenapa memilih Odoo, dan gambaran singkat tentang Odoo.
@@ -13,7 +14,7 @@ Pada artikel kali ini, kita akan membahas mengenai arsitektur Odoo tersebut.
 
 Jika digambarkan dalam bentuk diagram, maka Odoo bisa digambarkan seperti berikut.
 
-![Odoo Arsitektur]({{ site.img_url }}/2020-10-30/odoo_arsitektur.png)
+![Odoo Arsitektur]({{ site.img_url }}/2020-10-30/odoo_arsitektur.webp){: width="718" height="873"}
 
 
 [_Source Drawing Exaclidraw_]({{ site.img_url }}/2020-10-30/odoo_arsitektur_exaclidraw.json)

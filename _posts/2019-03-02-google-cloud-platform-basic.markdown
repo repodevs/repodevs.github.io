@@ -21,18 +21,18 @@ Google Compute Engine adalah salah satu layanan dari Google Cloud Platform yang 
 ## Membuat VM Instance dengan Cloud Console
 Untuk membuat VM Instance melalu Cloud Console, masuk ke [GCP Console](https://console.cloud.google.com) kemudian di pojok kiri atas halaman; pilih Menu Navigasi > **Compute Engine** > **[VM Instances](https://console.cloud.google.com/compute/instances)**
 
-![VM Instances Menu]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_menu.png)
+![VM Instances Menu]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_menu.webp){: width="1088" height="662"}
 
 Kemudian membuat VM Instance baru dengan menekan tombol **Create**.
 
 Setelah menekan tombol **Create** akan muncul form seperti berikut, lakukan pengisian form sesuai kebutuhan atau bisa mengisi form seperti contoh berikut:
 
-![VM Instance Create]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_create.png)
+![VM Instance Create]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_create.webp){: width="1472" height="844"}
 
 Tekan tombol **Create** dan tunggu beberapa saat sampai VM Instance kamu siap untuk digunakan.
 Kamu juga bisa melihat status proses pembuatan VM Instance-nya didalam _Notifications_.
 
-![VM Instance Create In Progress]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_create_inprogress.png)
+![VM Instance Create In Progress]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_create_inprogress.webp){: width="1040" height="432"}
 
 Setelah pembuatan VM Instance selesai, kamu bisa melihat Virtual Machine tersebut di halaman **VM Instances**.
 
@@ -40,11 +40,11 @@ Kamu juga bisa mencoba mengakases VM Instance tersebut dengan menggunakan SSH. G
 
 Dari daftar VM Instances, pada pilihan **_Connect_** pilih _dropdown_ **SSH** > **Open in browser window**
 
-![Akses VM Instance menggunakan SSH]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_list.png)
+![Akses VM Instance menggunakan SSH]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_list.webp){: width="1472" height="283"}
 
 Setelah itu akan ada _pop up browser_ yang menampilkan _Shell_ dari Instance tersebut.
 
-![VM Instance Shell]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_ssh.png)
+![VM Instance Shell]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_ssh.webp){: width="1270" height="408"}
 
 Kita bisa menggunakan shell tersebut layakanya _Terminal_ di dalam komputer kita.
 
@@ -55,12 +55,12 @@ yang mana tools tersebut sudah _pre-installed_ didalam _Google Cloud Shell_.
 
 Buka Cloud Shell dengan cara menekan icon _terminal_ pada pojok kanan atas halaman.
 
-![Activate Cloud Shell]({{ site.img_url }}/2019-03-02/GCP-Activate_cloud_shell.png)
+![Activate Cloud Shell]({{ site.img_url }}/2019-03-02/GCP-Activate_cloud_shell.webp){: width="648" height="196"}
 
 
 Pada _dialog box_ klik tombol **START CLOUD SHELL**, tunggu beberapa saat hingga cloud shell siap digunakan.
 
-![Cloud Shell Terminal]({{ site.img_url }}/2019-03-02/GCP-Cloud_shell_terminal.png)
+![Cloud Shell Terminal]({{ site.img_url }}/2019-03-02/GCP-Cloud_shell_terminal.webp){: width="1472" height="218"}
 
 _Selain didalam cloud shell kamu juga bisa menggunakan `gcloud` didalam komputermu, silakan baca dokumentasinya [disini](https://cloud.google.com/sdk/gcloud/)_
 
@@ -81,7 +81,7 @@ Didalam command diatas akan membuat instance dengan _default values_:
 
 Kita bisa lihat instance yang kita telah buat didalam halaman [VM Instances](https://console.cloud.google.com/compute/instances). kamu akan melihat 2 instance yang telah kita buat tadi di halaman ini.
 
-![GCP VM Instance list]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_list2.png)
+![GCP VM Instance list]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_list2.webp){: width="1472" height="253"}
 
 
 Kita bisa mencoba melakukan SSH kedalam instance tersebut dari cloud shell menggunakan `gcloud` command.
@@ -92,7 +92,7 @@ gcloud compute ssh gcelab2 --zone us-central1-c
 
 Kamu akan dapatkan sebuah _prompt_ seperti berikut
 
-```bash
+```text
 WARNING: The public SSH key file for gcloud does not exist.
 WARNING: The private SSH key file for gcloud does not exist.
 WARNING: You do not have an SSH key for gcloud.
@@ -102,14 +102,14 @@ This tool needs to create the directory
 Keys.
 ```
 
-```bash
+```text
 Do you want to continue? (Y/n)
 ```
 
 ketikan huruf **Y** untuk melanjutkan.
 dan kemudian tekan tombol **Enter** pada keyboard didalam _prompt_ berikut
 
-```bash
+```text
 Generating public/private rsa key pair.
 Enter passphrase (empty for no passphrase)
 ```
@@ -161,7 +161,7 @@ ps auwx | grep nginx
 
 jika berhasil terinstall, akan ada _output_ kurang lebih
 
-```bash
+```text
 root      2104  0.0  0.0  91180  2960 ?     Ss  03:59  ... -g daemon on
 ; master_process on;
 www-data  2105  0.0  0.0  91544  3652 ?     S   03:59  ... worker process
@@ -171,11 +171,11 @@ root      2115  0.0  0.0  12784  976 pts/0  S+  02:32  ... grep nginx
 Setelah berhasil, mari kita lihat hasilnya dengan cara mengakses `External IP` instance tersebut.
 masuk ke halaman VM Instances, kemudian klik `IP` pada bagian `External IP`.
 
-![GCP VM Instance External IP]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_external_ip.png)
+![GCP VM Instance External IP]({{ site.img_url }}/2019-03-02/GCP-VM_Instance_external_ip.webp){: width="1472" height="160"}
 
 kamu akan melihat _default web page_ dari nginx seperti berikut
 
-![GCP Nginx default page]({{ site.img_url }}/2019-03-02/GCP-Nginx_default_page.png)
+![GCP Nginx default page]({{ site.img_url }}/2019-03-02/GCP-Nginx_default_page.webp){: width="1080" height="452"}
 
 Selamat! kamu telah berhasil menggunakan Google Cloud Platform :)
 

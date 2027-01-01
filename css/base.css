@@ -1,0 +1,60 @@
+/* Shared by every page: fonts, colors, reset and the status bar */
+
+/* ---------- type ---------- */
+@font-face{font-family:"Martian Mono";src:url(/fonts/martian-mono.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Fallbacks matched to Martian Mono's advance widths, so nothing jumps when the font arrives */
+@font-face{font-family:"Mono Fallback";src:local("Menlo"),local("Consolas"),local("Liberation Mono"),local("Courier New");font-stretch:75%;size-adjust:100%}
+@font-face{font-family:"Mono Fallback";src:local("Menlo"),local("Consolas"),local("Liberation Mono"),local("Courier New");font-stretch:87.5%;size-adjust:108.3%}
+@font-face{font-family:"Mono Fallback";src:local("Menlo Bold"),local("Consolas Bold"),local("Liberation Mono Bold"),local("Courier New Bold");font-stretch:112.5%;font-weight:800;size-adjust:125%}
+@font-face{font-family:"Sans Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:102.2%}
+
+/* ---------- tokens ---------- */
+:root{
+  --night:#071c25;    /* petrol night, the room */
+  --glass:#0e2f3b;    /* raised surfaces and lines */
+  --line:#1f4b59;
+  --steam:#e3f4f2;    /* text */
+  --haze:#8fb6bd;     /* secondary text */
+  --sky:#8fd8ee;      /* from the avatar's sky: backend, links in code */
+  --tea:#ffb050;      /* tea, lamp light: everything active */
+  --neon:#ff5c93;     /* signal: matches, retired */
+  --bar:44px;
+  --gut:clamp(20px,5vw,72px);
+  --mono:"Martian Mono","Mono Fallback",ui-monospace,monospace;
+  --sans:"Instrument Sans","Sans Fallback",system-ui,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding:32px 0 96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--steam);font:400 1.0625rem/1.6 var(--sans);padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:.28em}
+a:hover{color:var(--tea);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--tea);outline-offset:4px;border-radius:2px}
+::selection{background:var(--neon);color:var(--night)}
+button,input{font:inherit;color:inherit}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;z-index:20;background:var(--tea);color:var(--night);padding:10px 16px}
+/* ---------- tmux status line = navigation ---------- */
+.status{position:fixed;inset:auto 0 0;z-index:10;display:flex;align-items:stretch;min-height:var(--bar);padding:0 var(--gut) env(safe-area-inset-bottom);background:var(--tea);color:var(--night);font:500 .8125rem/1 var(--mono);font-stretch:75%}
+.status>*,.status a{display:flex;align-items:center}
+.status a{padding:0 1.1ch;text-decoration:none;min-height:var(--bar)}
+.status a:hover{background:#ffc780;color:var(--night)}
+.status a::after{content:" ";white-space:pre}
+.status a[aria-current]{background:var(--night);color:var(--tea)}
+.status a[aria-current]::after{content:"*"}
+.status a:focus-visible{outline-color:var(--night);outline-offset:-4px}
+.status .who{margin-right:1ch}
+.status .keys{margin-left:auto}
+
+@media (max-width:900px){.status .keys{display:none}}
+@media (max-width:720px){
+  .status{padding-inline:0}
+  .status .who{display:none}
+  .status nav{flex:1;display:flex}
+  .status a{flex:1;justify-content:center;padding:0 2px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.status{display:none}}

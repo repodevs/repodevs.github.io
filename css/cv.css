@@ -1,0 +1,75 @@
+/* The CV: a sheet of paper on screen, two A4 pages in print */
+:root{
+  --soft:#45606a;   /* secondary text */
+  --rule:#cfdcdf;
+  --brew:#a3430b;   /* the one accent: strong tea */
+}
+body{margin:0;background:var(--night);color:var(--night);font:400 1rem/1.5 var(--sans);font-variant-ligatures:none;padding:40px 16px calc(var(--bar) + 40px + env(safe-area-inset-bottom))}
+.sheet a{text-decoration-color:var(--brew);text-decoration-thickness:1px;text-underline-offset:.22em}
+.sheet a:hover{color:var(--brew)}
+b,h3{font-weight:600}
+.sheet :focus-visible{outline-color:var(--brew);outline-offset:3px}
+
+.sheet{max-width:54rem;margin:0 auto;padding:clamp(28px,6vw,64px);background:#fff}
+h1{font:800 clamp(2rem,6.4vw,3.25rem)/1 var(--mono);font-stretch:112.5%;letter-spacing:-.065em;margin-left:-.04em}
+.headline{margin-top:.6rem;font-size:1.25rem;font-weight:600;color:var(--brew)}
+.contact{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:.9rem}
+.summary{margin-top:1.25rem;max-width:44rem}
+.sheet section{margin-top:2rem;padding-top:1.1rem;border-top:1px solid var(--rule)}
+h2{font:800 1.0625rem/1.3 var(--mono);font-stretch:112.5%;letter-spacing:-.045em;color:var(--brew);margin-bottom:.7rem}
+article{display:grid;grid-template-columns:1fr auto;column-gap:24px;break-inside:avoid}
+article+article{margin-top:1.35rem}
+h3{font-size:1.0625rem;line-height:1.5}
+.when{color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.org,article ul,.stack{grid-column:1/-1}
+.org,.stack{color:var(--soft)}
+.stack{font-size:.9375rem}
+article ul{margin:.3rem 0}
+article li{position:relative;padding-left:1.1em}
+article li::before{content:"";position:absolute;left:0;top:.68em;width:.38em;height:.14em;background:var(--brew)}
+.rows li{display:flex;justify-content:space-between;gap:24px;break-inside:avoid}
+.rows li+li{margin-top:.25rem}
+.pair{display:grid;grid-template-columns:3fr 2fr;gap:0 48px}
+
+.owner{max-width:54rem;margin:0 auto 20px;color:#e3f4f2}
+.owner label{display:block;font-weight:600}
+.owner input{display:block;width:min(100%,22rem);margin:8px 0;padding:10px 12px;font:inherit;color:var(--night);background:#fff;border:0}
+.owner input:focus-visible{outline-color:var(--tea)}
+.owner p{font-size:.9375rem;color:#8fb6bd}
+[hidden]{display:none!important}
+
+.status .save{margin-left:auto;border:0;background:var(--night);color:var(--tea);font:inherit;padding:0 1.6ch;cursor:pointer;min-height:var(--bar)}
+.status .save:hover{background:#0e2f3b}
+.status .save:focus-visible{outline-color:var(--night);outline-offset:3px}
+
+@media (max-width:720px){
+  .pair{grid-template-columns:1fr}
+  .rows li{display:block}
+  .rows .when{display:block}
+  article{display:block}
+  .status a::after{content:none}
+}
+
+/* ---------- paper ---------- */
+@page{size:A4;margin:14mm 16mm}
+@media print{
+  html{font-size:11pt}
+  body{padding:0;background:#fff;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .status,.owner{display:none!important}
+  .sheet{max-width:none;padding:0}
+  h1{font-size:27pt;line-height:1.3}
+  .headline{font-size:13pt;margin-top:0}
+  .contact{margin-top:.5rem;gap:2px 18px}
+  .summary{margin-top:.7rem;max-width:none}
+  .sheet section{margin-top:1rem;padding-top:.65rem}
+  h2{font-size:11pt;margin-bottom:.35rem;break-after:avoid}
+  h3{font-size:11pt;line-height:1.38}
+  article{display:grid}
+  article+article{margin-top:.75rem}
+  article ul{margin:.12rem 0}
+  .stack{font-size:10.5pt}
+  .rows li{display:flex}
+  .rows li+li{margin-top:.1rem}
+  .pair{grid-template-columns:3fr 2fr}
+  .sheet a{text-decoration:none}
+}

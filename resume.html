@@ -1,21 +1,110 @@
 ---
-layout: cv
-title: RESUME
+layout: default
+title: CV
+full_title: "Edi Santoso CV, Odoo & Backend Engineer"
+description: "CV of Edi Santoso, Odoo and backend engineer."
 permalink: /cv/
+nav: cv
+css: cv
+js: cv
+noindex: true
+sitemap: false
 ---
-
-{% include cv/career-profile.html %}
-
-{% include cv/experience.html %}
-
-{% comment %}
-{% include cv/projects.html %}
+{%- assign cv = site.data.cv %}
+{%- assign this_year = site.time | date: "%Y" %}
+{%- assign years = this_year | minus: cv.career_start | minus: 1 %}
+{%- comment %}
+  Open /cv/#me to add a phone number before saving the PDF. It stays in that
+  browser and is never part of the page that visitors get.
 {% endcomment %}
+<form class="owner" id="owner" hidden>
+  <label for="phone">Phone number for the PDF</label>
+  <input id="phone" type="tel" autocomplete="tel" placeholder="+62">
+  <p>Kept in this browser only. Visitors never see it.</p>
+</form>
 
-{% include cv/certificate.html %}
+<main class="sheet">
+  <header>
+    <h1>{{ site.author.name }}</h1>
+    <p class="headline">{{ cv.headline | escape }}</p>
+    <ul class="contact">
+      <li id="tel" hidden></li>
+      <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
+      <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin_username }}">linkedin.com/in/{{ site.author.linkedin_username }}</a></li>
+      <li><a href="https://github.com/{{ site.author.github_username }}">github.com/{{ site.author.github_username }}</a></li>
+      <li><a href="{{ site.url }}/">me.repodevs.com</a></li>
+    </ul>
+    <p class="summary">{{ cv.summary | replace: "YEARS", years | escape }}</p>
+  </header>
 
-{% include cv/community.html %}
+  <section aria-labelledby="s-skills">
+    <h2 id="s-skills">Skills</h2>
+    <ul>
+      {%- for skill in cv.skills %}
+      <li><b>{{ skill.name }}:</b> {{ skill.list }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
 
-{% comment %}
-{% include cv/skills.html %}
-{% endcomment %}
+  <section aria-labelledby="s-exp">
+    <h2 id="s-exp">Experience</h2>
+    {%- for job in site.data.experience %}
+    {%- unless job.brief %}
+    {%- for role in job.roles %}
+    <article>
+      <h3>{{ role.title | escape }}</h3>
+      <p class="when">{{ role.start | append: "-01" | date: "%b %Y" }} - {% if role.end %}{{ role.end | append: "-01" | date: "%b %Y" }}{% else %}Present{% endif %}</p>
+      <p class="org">{{ job.company }}{% if job.about %} ({{ job.about }}){% endif %}, {{ job.place }}</p>
+      <ul>
+        {%- for point in role.points %}
+        <li>{{ point | escape }}</li>
+        {%- endfor %}
+      </ul>
+      <p class="stack">{{ role.stack }}</p>
+    </article>
+    {%- endfor %}
+    {%- endunless %}
+    {%- endfor %}
+  </section>
+
+  <section aria-labelledby="s-early">
+    <h2 id="s-early">Earlier experience</h2>
+    <ul class="rows">
+      {%- for job in site.data.experience %}
+      {%- if job.brief %}
+      {%- assign role = job.roles | first %}
+      <li><span><b>{{ role.title | escape }}{% if job.company %}, {{ job.company }}{% endif %}</b>: {{ job.brief | escape }}</span> <span class="when">{{ role.start | append: "-01" | date: "%b %Y" }} - {{ role.end | append: "-01" | date: "%b %Y" }}</span></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="s-cert">
+    <h2 id="s-cert">Training and certificates</h2>
+    <ul class="rows">
+      {%- for item in cv.training %}
+      <li><span><b><a href="{{ item.url }}">{{ item.name | escape }}</a></b>, {{ item.by }}</span> <span class="when">{{ item.when }}</span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="s-edu">
+    <h2 id="s-edu">Education</h2>
+    <ul class="rows">
+      {%- for item in cv.education %}
+      <li><span><b>{{ item.name }}</b>, {{ item.by }}</span> <span class="when">{{ item.when }}</span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="pair">
+    <div>
+      <h2>Open source</h2>
+      <p>{{ cv.open_source }}</p>
+    </div>
+    <div>
+      <h2>Languages</h2>
+      <p>{{ cv.languages }}</p>
+    </div>
+  </section>
+</main>

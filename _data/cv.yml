@@ -1,0 +1,46 @@
+# The parts of /cv/ that are not work history (see experience.yml).
+# YEARS in the summary is counted from career_start.
+
+headline: Odoo & Backend Engineer
+career_start: 2015
+summary: Software engineer with more than YEARS years of experience in ERP and backend systems, in both corporate and startup teams. I work mainly with Odoo, Python and Node.js, and have built billing, point of sale, logistics and payment integrations. At home on Linux and in the cloud.
+
+skills:
+  - name: ERP
+    list: Odoo 13, 15 and 18 Enterprise, custom module development, point of sale, QWeb
+  - name: Languages
+    list: Python, JavaScript (Node.js), Golang, SQL
+  - name: Frameworks and APIs
+    list: Django, Flask, gRPC, GraphQL
+  - name: Data
+    list: PostgreSQL, MySQL, Redis, Pub/Sub
+  - name: Infrastructure
+    list: Linux, Docker, Kubernetes, AWS, GitLab, ArgoCD
+  - name: Monitoring
+    list: Grafana, Kibana, Jaeger, Kiali
+
+training:
+  - name: AI Basics & Machine Learning
+    by: Dicoding Indonesia
+    when: Oct 2024
+    url: https://bio.fromindonesia.id/me/certificates
+  - name: Architecting on AWS
+    by: AWS Training and Certification
+    when: Oct 2019
+    url: /assets/media/docs/Architecting-on-AWS-Certificate.pdf
+  - name: Developing on AWS
+    by: AWS Training and Certification
+    when: Oct 2019
+    url: /assets/media/docs/Developing-on-AWS-Certificate.pdf
+  - name: Google Cloud Training
+    by: Qwiklabs
+    when: Feb 2019
+    url: https://google.qwiklabs.com/public_profiles/5d3d1cf1-c50c-4b0a-a1be-b750848bc0a7
+
+education:
+  - name: Bachelor of Information Systems
+    by: Universitas Siber Muhammadiyah
+    when: 2024 - Present
+
+open_source: Contributor to Odoo, the Odoo Community Association (OCA) and odoo-themes.
+languages: Indonesian, English, Javanese

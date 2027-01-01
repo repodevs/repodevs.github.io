@@ -20,7 +20,7 @@ atau kamu bisa download dari [GitHub Release Page](https://github.com/x-falcon/V
 ## Install Virtual Hosts
 Setelah aplikasinya sudah didownload, selanjutnya kita install aplikasi tersebut. lakukan installasi seperti biasanya.   
 jika kamu aware tentang permission, berikut permission yang digunakan oleh aplikasi tersebut.   
-![App Permission]({{ site.img_url }}/2018-11-25/1.png)
+![App Permission]({{ site.img_url }}/2018-11-25/1.webp){: width="1080" height="1920"}
 
 ## Jalankan Virtual Hosts
 Setelah aplikasi terinstall, kita tinggal jalankan aplikasi tersebut.
@@ -31,13 +31,13 @@ Download `hosts` file yang kamu inginkan, atau bisa menggunakan hosts file yang 
 Setelah file terdownload, buka aplikasi dan pilih **RE-SELECT HOSTS FILE**, Cari dan pilih **hosts** file yang sudah terdownload. setelah itu tekan button switch yang di tengah layar.
 
 **Buka aplikasi**
-![Open App]({{ site.img_url }}/2018-11-25/2.png)
+![Open App]({{ site.img_url }}/2018-11-25/2.webp){: width="1080" height="1920"}
 
 **Pilih hosts file**
-![Select hosts file]({{ site.img_url }}/2018-11-25/3.png)
+![Select hosts file]({{ site.img_url }}/2018-11-25/3.webp){: width="1080" height="1920"}
 
 **Switch on**
-![Switch on]({{ site.img_url }}/2018-11-25/4.png)
+![Switch on]({{ site.img_url }}/2018-11-25/4.webp){: width="1080" height="1920"}
 
 
 ### Menggunakan internet `hosts` file
@@ -48,7 +48,7 @@ Selain menggunakan local hosts file. kita bisa menggunakan `hosts` file dari int
 3. Pilih **from internet**
 4. Tekan **Confirm**
 
-![Using hosts from internet]({{ site.img_url }}/2018-11-25/5.png)
+![Using hosts from internet]({{ site.img_url }}/2018-11-25/5.webp){: width="1080" height="1920"}
 
 
 Sekian tulisan kali ini, silakan tuliskan dikomentar jika ada pertanyaan.

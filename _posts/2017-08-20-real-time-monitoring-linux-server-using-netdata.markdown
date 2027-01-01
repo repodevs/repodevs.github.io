@@ -48,7 +48,7 @@ $ sudo ./netdata-installer.sh
 
 akan ada contoh output seperti berikut:
 
-```bash
+```text
 Installer Output
 . . .
   It will be installed at these locations:
@@ -73,7 +73,7 @@ $ sudo ./netdata-installer.sh --install /opt
 Jika target folder penginstalan sudah benar, tekan ```ENTER``` untuk melanjutkan prosess instalasi.
 setelah itu akan keluar seperti berikut
 
-```bash
+```text
 
 Installer Output
 . . .
@@ -88,7 +88,7 @@ Installer Output
 Sekarang netdata sudah berhasil di install, sekarang kita bisa lihat hasilnya di ```http://YOUR_SERVER_ADDRESS:19999```
 
 
-### Custom Configuration
+## Custom Configuration
 
 Setelah selesai melakukan penginstalan dan aplikasi sudah berjalan, kita akan mencoba melakukan custom konfigurasi.
 
@@ -116,7 +116,7 @@ $ sudo nano /opt/netdata/etc/netdata/netdata.conf
 
 cari parameter ```history``` pada bagian ```[global]```
 
-```bash
+```ini
 # file `/etc/netdata/netdata.conf`
 . . .   
 [global]   
@@ -130,7 +130,7 @@ cari parameter ```history``` pada bagian ```[global]```
 
 hilangkan tanda ```#``` di depan ```history``` dan rubah value nya menjadi ```14400```, sehingga konfigurasinya akan menjadi seperti ini.
 
-```bash
+```ini
 # file `/etc/netdata/netdata.conf`
 . . .   
 [global]   
@@ -144,7 +144,7 @@ hilangkan tanda ```#``` di depan ```history``` dan rubah value nya menjadi ```14
 
 simpan dan keluar setelah melakukan perubahan.
 
-### Mengaktifkan Kernel Same-page Merging atau KSM
+## Mengaktifkan Kernel Same-page Merging atau KSM
 
 Dengan mengaktifkan fitur KSM ini. netdata akan meningkan optimasi dan mengurangi penggunaan RAM antara 40-60%.
 
@@ -213,7 +213,7 @@ setelah itu kita konfigurasi nginx kita
 $ sudo nano /etc/nginx/sites-available/default
 ```
 
-```bash
+```nginx
 upstream netdata-backend {
     server 127.0.0.1:19999;
     keepalive 64;
