@@ -1,0 +1,115 @@
+# Work history, newest first. Used by Story on the home page (top 3) and by /cv/.
+#   summary  one line for the home page
+#   roles    newest first; start and end as "YYYY-MM", leave end out for the current job
+#   track    bar color on the home page: odoo or backend
+#   brief    short version for "Earlier experience" on the CV, instead of points
+# Results make the strongest points, for example: "Cut average response time by NN%."
+
+- company: Juleb
+  about: health, retail and distribution solutions
+  place: Jeddah, Saudi Arabia
+  summary: Odoo developer, remote
+  roles:
+    - title: Odoo Developer (remote)
+      start: "2022-12"
+      track: odoo
+      points:
+        - Handle the integration between Odoo 13 and Odoo 18 Enterprise across more than 100 stores.
+        - Built a Node.js authentication package for Odoo, so users share one session across Odoo and Node.js services.
+        - Maintain and develop Odoo 13 and Odoo 15 systems in Python, QWeb and JavaScript, with CI.
+        - Improve system monitoring with APM and tracking, and tune system performance.
+      stack: Python, Node.js, PostgreSQL, Redis, Docker, Kubernetes, GitLab, Kibana, Metabase
+
+- company: Warung Pintar
+  place: Jakarta, Indonesia
+  summary: ERP specialist, then backend engineer
+  roles:
+    - title: Software Engineer, Backend
+      start: "2021-11"
+      end: "2022-09"
+      track: backend
+      points:
+        - Maintained and developed the Grosir Pintar system, and built its courier app.
+        - Built the Misi Pintar and Brand Marketing features in the Warung Pintar app.
+        - Made existing internal systems more reliable with an event-driven architecture.
+      stack: Golang, MySQL, Redis, Pub/Sub, gRPC, GraphQL, Docker, GitLab, ArgoCD, SonarQube, Jaeger, Grafana, Kiali
+    - title: Software Engineer, ERP Specialist
+      start: "2021-05"
+      end: "2021-10"
+      track: odoo
+      points:
+        - Maintained and developed the point of sale system on Odoo 13 and Node.js.
+        - Integrated the point of sale with GrabMart.
+      stack: Python, Node.js, PostgreSQL, MySQL, Redis, Docker, GitLab, Grafana, Kiali
+
+- company: SiCepat
+  place: Jakarta, Indonesia
+  summary: Backend developer
+  roles:
+    - title: Backend Developer
+      start: "2020-08"
+      end: "2021-04"
+      track: backend
+      points:
+        - Developed the billing system used by the finance team.
+        - Built a petty cash system from scratch for finance and branch admins.
+        - Developed Surat Management Darat, part of the transport management system.
+        - Assisted the tech lead in leading the team, and wrote technical documentation.
+      stack: Node.js, PostgreSQL, Redis, Docker, GitHub
+
+- company: YukStay
+  place: Jakarta, Indonesia
+  summary: Backend engineer
+  roles:
+    - title: Backend Engineer
+      start: "2019-04"
+      end: "2020-07"
+      track: backend
+      points:
+        - Developed internal operations systems and the backend for the web and mobile apps.
+        - Integrated third-party services, from payments to accounting.
+        - Wrote SQL queries to supply data to the business team.
+      stack: Node.js, Python, Golang, PostgreSQL, Redis, AWS, Docker, GitHub
+
+- company: Workmate (formerly Helpster)
+  place: Jakarta, Indonesia
+  summary: Backend engineer
+  roles:
+    - title: Backend Engineer
+      start: "2018-07"
+      end: "2019-03"
+      track: backend
+      points:
+        - Maintained existing systems and built new internal tools for operations and the mobile and web apps.
+        - Worked closely with product, QA, frontend and DevOps, and supplied data through SQL queries.
+      stack: Python, Node.js, Odoo, Django, PostgreSQL, Redis, AWS, Docker, Kubernetes
+
+- brief: client system development and integration
+  roles:
+    - title: Freelance Python & Odoo Developer
+      start: "2018-02"
+      end: "2018-06"
+      track: odoo
+
+- company: Niaga Solution
+  brief: ERP implementation, custom Odoo modules, server and database administration. Joined as junior developer
+  roles:
+    - title: Python & Odoo Developer
+      start: "2016-05"
+      end: "2018-01"
+      track: odoo
+
+- company: CoderDojo Indonesia
+  brief: cross-platform desktop app in Python
+  roles:
+    - title: Junior Software Developer
+      start: "2016-02"
+      end: "2016-06"
+      track: backend
+
+- brief: registration and invoicing systems, third-party integrations
+  roles:
+    - title: Freelance Web Developer
+      start: "2015-07"
+      end: "2016-01"
+      track: backend

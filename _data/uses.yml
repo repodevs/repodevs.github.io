@@ -1,0 +1,150 @@
+# Everything on /uses/. "peek: 1" to "peek: 5" picks the items shown on the home page, in order.
+# Optional keys: url, note, link (text + url after the note), affiliate, retired, peek
+
+- key: gears
+  column: 1
+  about: "Computer, monitors and audio"
+  tools:
+    - name: "MacBook Pro 14″ M1 Pro"
+      url: https://s.shopee.co.id/8KgSlT9jmA
+      note: "10-core CPU, 16-core GPU, 1TB, silver"
+      affiliate: true
+    - name: "Xiaomi Monitor A27Ui"
+      note: "4K with USB-C charging. Cheaper than the competition"
+    - name: "iPad Mini 6"
+      url: https://s.shopee.co.id/5VMHOg6EwE
+      note: "WiFi 256GB, starlight"
+      affiliate: true
+    - name: "Apple Pencil 2"
+      url: https://s.shopee.co.id/9AFZlTGiAw
+      affiliate: true
+    - name: "NODX Spark Prime 100W"
+      url: https://s.shopee.co.id/8AN2ZhaZPs
+      affiliate: true
+    - name: "NODX USB-C cable"
+      url: https://s.shopee.co.id/5ffhb9ngiA
+      note: "Braided, 240W, 2m"
+      affiliate: true
+    - name: "HUAWEI FreeBuds 5i"
+      url: https://s.shopee.co.id/8UzsyWlvL4
+      note: "The battery life is great"
+      affiliate: true
+    - name: "Sony MDR-XB55AP"
+      note: "As the name says, it has extra bass"
+    - name: "EarPods USB-C"
+      note: "Surprisingly, the microphone is really good"
+      peek: 4
+    - name: "Dell P2721Q"
+      url: https://s.shopee.co.id/7AUVODvotZ
+      note: "Started flickering in 3 years"
+      affiliate: true
+      retired: true
+    - name: "Xiaomi Curved 34″"
+      url: https://s.shopee.co.id/803cN6itA0
+      note: "Turned into a lightsaber in 3 years"
+      affiliate: true
+      retired: true
+      peek: 5
+
+- key: captures
+  column: 1
+  about: "Cameras and microphones"
+  tools:
+    - name: "iPhone 16 Pro"
+      note: "Desert titanium, 256GB"
+    - name: "Canon EOS M5"
+      url: https://s.shopee.co.id/7Knvapavic
+      affiliate: true
+    - name: "DJI Osmo Action 4"
+      url: https://s.shopee.co.id/30ewQwkfC7
+      note: "Adventure Combo"
+      affiliate: true
+    - name: "DJI Mic 2"
+      url: https://s.shopee.co.id/4VTkDroBJS
+      note: "Shadow black, TX only"
+      affiliate: true
+    - name: "iPhone XR"
+      note: "Black, 128GB"
+      retired: true
+
+- key: crafting
+  column: 2
+  about: "Software and services"
+  tools:
+    - name: "Zed"
+      url: https://zed.dev/
+      note: "My new editor. Fast and GPU-accelerated, but the extension ecosystem is limited and symlink workflows need help"
+      link: {text: "I wrote about tweaking it", url: /2026/03/setup-odoo-development-using-zed-and-odools/}
+      peek: 1
+    - name: "VSCode"
+      url: https://code.visualstudio.com/
+      note: "Great extensions. So resource-greedy it makes my MacBook hot"
+      peek: 2
+    - name: "Vim"
+      url: https://www.vim.org/
+    - name: "Kitty"
+      url: https://github.com/kovidgoyal/kitty
+      note: "Makes good use of Apple Silicon GPUs"
+    - name: "Tmux"
+      url: https://github.com/tmux/tmux
+      note: "The best terminal multiplexer :)"
+      peek: 3
+    - name: "Homebrew"
+      url: https://brew.sh/
+    - name: "Apple containers"
+      url: https://github.com/apple/container
+      note: "Docker alternative, still under heavy development. Not for production yet"
+    - name: "GitLab"
+      url: https://gitlab.com/repodevs
+    - name: "ClickUp"
+      url: https://clickup.com/
+    - name: "Clockify"
+      url: https://clockify.me/
+    - name: "Ms Teams"
+      note: "I hate this software so much, actually. Work requires it"
+    - name: "iTerm"
+      url: https://iterm2.com/
+      note: "Good for terminal-based workflows"
+      retired: true
+
+- key: coding
+  column: 3
+  about: "Languages and frameworks"
+  tools:
+    - name: "Python"
+      url: https://www.python.org/
+    - name: "Odoo"
+      url: https://www.odoo.com/
+    - name: "Django"
+      url: https://www.djangoproject.com/
+    - name: "NestJS"
+      url: https://nestjs.com/
+
+- key: vibes
+  column: 3
+  about: "AI tools for research and productivity"
+  tools:
+    - name: "VSCode Insiders"
+      url: https://code.visualstudio.com/insiders
+      note: "With Kiro system agent instructions"
+    - name: "Kiro"
+      url: https://kiro.dev/
+    - name: "Opencode"
+      url: https://opencode.ai/
+    - name: "Perplexity"
+      url: https://perplexity.ai/browser/claim/0IQVQLGFWT
+      note: "Mobile app, web and Comet"
+      affiliate: true
+    - name: "Gemini"
+      url: https://gemini.google.com/
+    - name: "ChatGPT"
+      url: https://chatgpt.com/
+    - name: "Firebase Studio"
+      url: https://firebase.studio/
+    - name: "n8n"
+      url: https://github.com/n8n-io/n8n
+      note: "Self-hosted"
+    - name: "Notion"
+      url: https://www.notion.so/
+    - name: "GitHub"
+      url: https://github.com/repodevs

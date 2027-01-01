@@ -1,12 +1,10 @@
 # Site settings
 title: Edi Santoso
-description: 'Python & Odoo Developer who drink tea to enjoying the life'
+description: 'Python & Odoo developer who drinks tea to enjoy life.'
 url: 'https://me.repodevs.com'
 enforce_ssl: 'me.repodevs.com'
 baseurl: ''
-slogan: '( @repodevs )'
 disqus_shortname: 'repodevs'
-google_analytics: 'UA-69004355-4'
 img_url: '/assets/images'
 
 author:
@@ -24,10 +22,11 @@ defaults:
       type: 'posts'
     values:
         layout: 'post'
+        nav: 'posts'
+        lang: 'id'
 
 # Build settings
 destination: _site
-paginate: 10
 permalink: /:year/:month/:title/
 markdown: kramdown
 highlighter: rouge
@@ -38,7 +37,7 @@ kramdown:
   # do not replace newlines by <br>s
   hard_wrap: false
 
-gems: ['jekyll-paginate']
+plugins: ['jekyll-redirect-from']
 exclude: ['README.md', 'Gemfile', 'Gemfile.lock', 'screenshot.png']
 
 # Extra Config

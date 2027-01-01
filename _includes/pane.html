@@ -1,0 +1,15 @@
+{%- comment -%} One group from _data/uses.yml. Usage: include pane.html group=group {%- endcomment -%}
+<section class="pane" aria-labelledby="p-{{ include.group.key }}">
+  <h2 id="p-{{ include.group.key }}">{{ include.group.key }}</h2>
+  <p>{{ include.group.about }}</p>
+  <ul>
+    {%- for tool in include.group.tools %}
+    <li>
+      {%- if tool.retired %}<s>{% endif -%}
+      {%- if tool.url %}<a href="{{ tool.url }}" rel="{% if tool.affiliate %}sponsored {% endif %}noopener">{{ tool.name | escape }}</a>{% else %}<b>{{ tool.name | escape }}</b>{% endif -%}
+      {%- if tool.retired %}</s> <em>retired</em>{% endif -%}
+      {%- if tool.note %} <span>{{ tool.note | escape }}{% if tool.link %}. <a href="{{ tool.link.url }}">{{ tool.link.text | escape }}</a>{% endif %}</span>{% endif -%}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

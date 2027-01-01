@@ -1,6 +1,19 @@
 # me.repodevs.com
 
-This is my official page based on [Jekyll-Uno](https://github.com/joshgerdes/jekyll-uno) pages
+My personal page, built with Jekyll and GitHub Pages. It started from [Jekyll-Uno](https://github.com/joshgerdes/jekyll-uno).
+
+---
+
+### Updating content
+
+| To change | Edit |
+| --- | --- |
+| Tools on `/uses/` and the home preview | `_data/uses.yml` |
+| Jobs on the home page and `/cv/` | `_data/experience.yml` |
+| Other parts of `/cv/` | `_data/cv.yml` |
+| Posts | `_posts/`, with the time zone in the date: `2026-03-18 00:30:00 +0700` |
+
+A post with `hidden: true` keeps its URL but is left out of the home page and the sitemap.
 
 ---
 
@@ -12,13 +25,13 @@ This is my official page based on [Jekyll-Uno](https://github.com/joshgerdes/jek
 3. Install Ruby gems: `bundle install`
 4. Start Jekyll server: `bundle exec jekyll serve --watch`
 
-Access via: [http://localhost:4000/repodevs.github.io/](http://localhost:4000/repodevs.github.io/)
+Access via: [http://localhost:4000/](http://localhost:4000/)
 
 If you would like to run without using the `github-pages` gem, update your Gemfile to the following:
 
 ```
 source 'https://rubygems.org'
-gem 'jekyll-paginate'
+gem 'jekyll-redirect-from'
 gem 'jekyll-watch'
 gem 'kramdown'
 gem 'kramdown-parser-gfm'

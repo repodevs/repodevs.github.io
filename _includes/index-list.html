@@ -1,0 +1,23 @@
+{%- comment -%} Posts grouped by tag or category. Usage: include index-list.html groups=site.tags {%- endcomment -%}
+<main class="index">
+  <nav class="chips" aria-label="{{ page.title }}">
+    {%- for group in include.groups %}
+    <a href="#{{ group[0] }}">{{ group[0] }}</a>
+    {%- endfor %}
+  </nav>
+  <div class="tree">
+    {%- for group in include.groups %}
+    <section class="year" id="{{ group[0] }}">
+      <h2>{{ group[0] }}/</h2>
+      <ol>
+        {%- for post in group[1] %}
+        <li>
+          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b %Y' }}</time>
+          <a href="{{ post.url }}" lang="{{ post.lang }}">{{ post.title | escape }}</a>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endfor %}
+  </div>
+</main>

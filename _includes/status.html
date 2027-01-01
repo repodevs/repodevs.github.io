@@ -1,0 +1,15 @@
+{%- comment -%} The tmux status line: site navigation. Set "nav" in a page's front matter to mark the current window. {%- endcomment -%}
+<div class="status">
+  <span class="who" aria-hidden="true">[repodevs]</span>
+  <nav aria-label="Main">
+    <a href="{% if page.nav == 'home' %}#home{% else %}/{% endif %}" data-win="home"{% if page.nav == 'home' %} aria-current="true"{% endif %}>0:home</a>
+    <a href="/#posts" data-win="posts"{% if page.nav == 'posts' %} aria-current="true"{% endif %}>1:posts</a>
+    <a href="/#story" data-win="story">2:story</a>
+    <a href="/uses/" data-win="uses"{% if page.nav == 'uses' %} aria-current="page"{% endif %}>3:uses</a>
+  </nav>
+  {%- if page.nav == 'cv' %}
+  <button type="button" class="save" id="save">Save as PDF</button>
+  {%- else %}
+  <span class="keys" aria-hidden="true">0-3 switch{% if page.nav == 'home' %}, / filter posts{% endif %}</span>
+  {%- endif %}
+</div>

@@ -1,29 +1,162 @@
 ---
 layout: default
+full_title: Edi Santoso (@repodevs), Python & Odoo developer
+nav: home
+js: home
+redirect_from:
+  - /page2/
 ---
+<a class="skip" href="#posts">Skip to posts</a>
 
-<div class="main-post-list">
+<main class="home">
+<header class="hero" id="home" data-window>
+  <canvas id="tea" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1 class="big"><span>Edi</span> <span>Santoso</span></h1>
+    <p class="tagline">{{ site.description | escape }}</p>
+    <div class="manifest"><span># __manifest__.py</span>
+{
+  <span class="k">'author'</span>: <span class="s">'@repodevs'</span>,
+  <span class="k">'depends'</span>: [<span class="s">'python'</span>, <span class="s">'odoo'</span>, <span class="s">'tea'</span>],
+  <span class="k">'support'</span>: '<a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>',
+  <span class="k">'website'</span>: [
+    '<a rel="me" href="https://github.com/{{ site.author.github_username }}">github</a>', '<a rel="me" href="https://www.linkedin.com/in/{{ site.author.linkedin_username }}">linkedin</a>',
+    '<a rel="me" href="https://twitter.com/{{ site.author.twitter_username }}">twitter</a>', '<a href="/feed.xml">rss</a>',
+  ],
+}</div>
+  </div>
+  <div class="sip">
+    <button type="button" id="sip" aria-label="Sip the tea">glass.action_sip()</button>
+    <output id="left" for="sip"># 5 sips left</output>
+  </div>
+</header>
 
-  <ol class="post-list">
-    {% for post in paginator.posts %}
+{%- assign posts = site.posts | where_exp: "post", "post.hidden != true" %}
+{%- assign years = posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{%- comment %} Tags used more than once, most used first {% endcomment %}
+{%- capture counted %}
+  {%- for tag in site.tags %}
+    {%- assign n = tag[1] | size %}
+    {%- if n > 1 %}{{ n | plus: 1000 }}:{{ tag[0] }};{% endif %}
+  {%- endfor %}
+{%- endcapture %}
+{%- assign chips = counted | strip | split: ";" | sort | reverse %}
+
+<section class="posts" id="posts" data-window aria-labelledby="h-posts">
+  <div class="finder">
+    <h2 id="h-posts">Posts</h2>
+    <div class="grep" role="search">
+      <label for="q">grep -i</label>
+      <input id="q" type="search" placeholder="title, tag or year" autocomplete="off" spellcheck="false" aria-label="Filter posts by title, tag or year">
+    </div>
+    <div class="chips" role="group" aria-label="Filter by tag">
+      {%- for chip in chips limit: 6 %}
+      {%- assign c = chip | split: ":" %}
+      <button type="button" data-tag="{{ c[1] | downcase }}">{{ c[1] }} <i>{{ c[0] | minus: 1000 }}</i></button>
+      {%- endfor %}
+    </div>
+    <p class="count" id="count" role="status">{{ posts | size }} posts</p>
+  </div>
+  <div id="tree">
+    {%- for year in years %}
+    {%- assign newest_year = forloop.first %}
+    <section class="year" aria-label="{{ year.name }}">
+      <h3>{{ year.name }}/</h3>
+      <ol>
+        {%- for post in year.items %}
+        {%- assign latest = false %}
+        {%- if newest_year and forloop.first %}{% assign latest = true %}{% endif %}
+        <li{% if latest %} class="latest"{% endif %} data-tags="{{ post.tags | join: ' ' }}">
+          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b' }}</time>
+          <a href="{{ post.url }}" lang="{{ post.lang }}">{{ post.title | escape }}</a>
+          {%- if latest %}
+          <p lang="{{ post.lang }}">{% if post.description %}{{ post.description | escape }}{% else %}{{ post.excerpt | strip_html | truncatewords: 30 }}{% endif %}</p>
+          {%- endif %}
+          <span class="tags">{{ post.tags | join: ' ' }}</span>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endfor %}
+    <p class="none" id="none" hidden>Nothing matches. Clear the filter with Esc, or try a tag.</p>
+  </div>
+</section>
+
+{%- comment %}
+  Career bars: every date becomes a month number (year * 12 + month), then a
+  percentage of the time between the oldest job shown and today.
+{% endcomment %}
+{%- assign oldest = site.data.experience[2].roles | last %}
+{%- assign d = oldest.start | split: "-" %}
+{%- assign from = d[0] | times: 12 | plus: d[1] | minus: 2 %}
+{%- assign this_month = site.time | date: "%m" %}
+{%- assign to = site.time | date: "%Y" | times: 12 | plus: this_month %}
+{%- assign span = to | minus: from %}
+{%- assign first_year = d[0] | plus: 0 %}
+{%- assign last_year = site.time | date: "%Y" | plus: 0 %}
+
+<section id="story" data-window aria-labelledby="h-story">
+  <div class="story-head">
+    <h2 id="h-story">Story</h2>
+    <div class="bio">
+      <img src="/images/profile.webp" width="132" height="132" loading="lazy" alt="Edi seen from behind in a black GitHub hoodie, under a clear blue sky">
+      <div>
+        <p>I build and maintain Odoo systems in Python, working remotely for Juleb in Jeddah.</p>
+        <p>After a first year of web and desktop projects I picked up <span class="odoo-w">Odoo and ERP</span>, moved into <span class="back-w">backend engineering</span> at Jakarta startups, then came back to Odoo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="career">
+    <div class="axis" aria-hidden="true"><span>
+      {%- for y in (first_year..last_year) %}
+      {%- assign at = y | times: 12 | minus: from %}
+      {%- assign room = span | minus: at %}
+      {%- if at > 2 and room > 2 %}<i style="left:{{ at | times: 100.0 | divided_by: span | round: 2 }}%">{{ y }}</i>{% endif %}
+      {%- endfor -%}
+    </span></div>
+    <ol>
+      {%- for job in site.data.experience limit: 3 %}
+      {%- assign first_role = job.roles | last %}
+      {%- assign last_role = job.roles | first %}
       <li>
-        <h2 class="post-list__post-title post-title"><a href="/{{ post.url | remove_first: '/' }}" title="{{ post.title }}">{{ post.title }}</a></h2>
-        <p class="excerpt">{{ post.excerpt | remove: '<p>' | remove: '</p>' }}&hellip;</p>
-        <div class="post-list__meta">
-          <time datetime="{{ post.date | date: "%-d %b %Y" }}" class="post-list__meta--date date">{{ post.date | date: "%-d %b %Y" }}</time> &#8226;
-          <span class="post-meta__tags">on {% for catitem in post.categories %}<a href="/categories/#{{ catitem }}">{{ catitem }}</a> {% endfor %}</span> &#8226;
-          <span class="post-meta__tags">tags {% for tag in post.tags %}<a href="/tags/#{{ tag }}">{{ tag }}</a> {% endfor %}</span>
-
-        </div>
-        <hr class="post-list__divider">
+        <strong>{{ job.company }}</strong>
+        <span class="role">{{ job.summary }}<br>{{ first_role.start | append: "-01" | date: "%b %Y" }} to {% if last_role.end %}{{ last_role.end | append: "-01" | date: "%b %Y" }}{% else %}now{% endif %}</span>
+        <span class="track" aria-hidden="true">
+          {%- for role in job.roles %}
+          {%- assign s = role.start | split: "-" %}
+          {%- assign a = s[0] | times: 12 | plus: s[1] | minus: 1 %}
+          {%- assign b = to %}
+          {%- if role.end %}{% assign e = role.end | split: "-" %}{% assign b = e[0] | times: 12 | plus: e[1] %}{% endif -%}
+          <i class="{{ role.track }}" style="left:{{ a | minus: from | times: 100.0 | divided_by: span | round: 2 }}%;width:{{ b | minus: a | times: 100.0 | divided_by: span | round: 2 }}%"></i>
+          {%- endfor -%}
+        </span>
       </li>
-    {% endfor %}
-  </ol>
+      {%- endfor %}
+    </ol>
+    <p class="more">Earlier roles, from 2015 on, are in <a href="/cv/">my full CV</a>.</p>
+  </div>
+</section>
 
-  <hr class="post-list__divider ">
+{%- assign total = 0 %}
+{%- for group in site.data.uses %}{% assign n = group.tools | size %}{% assign total = total | plus: n %}{% endfor %}
 
-  {% if paginator.previous_page or paginator.next_page %}
-      {% include pagination.html %}
-  {% endif %}
+<section class="peek" id="uses" data-window aria-labelledby="h-uses">
+  <h2 id="h-uses">Uses</h2>
+  <div>
+    <ul>
+      {%- for i in (1..5) %}
+      {%- for group in site.data.uses %}
+      {%- for tool in group.tools %}
+      {%- if tool.peek == i %}
+      <li><b>{% if tool.retired %}<s>{{ tool.name | escape }}</s>{% else %}{{ tool.name | escape }}{% endif %}</b> <span>{{ tool.note | escape }}{% if tool.retired %}. Retired{% endif %}</span></li>
+      {%- endif %}
+      {%- endfor %}
+      {%- endfor %}
+      {%- endfor %}
+    </ul>
+    <p class="more"><a href="/uses/">See all {{ total }} things I use</a></p>
+  </div>
+</section>
+</main>
 
-</div>
+{% include footer.html %}
