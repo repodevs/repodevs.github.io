@@ -96,16 +96,18 @@
     - name: GitLab
       url: https://gitlab.com/repodevs
       note: Code and CI at work
-    - name: ClickUp
-      url: https://clickup.com/
-      note: Tasks at work
     - name: Clockify
       url: https://clockify.me/
       note: Time tracking
     - name: Notion
       url: https://www.notion.so/
+      note: My second brain, for personal notes and dumping thoughts
     - name: Ms Teams
       note: Runs hot during meetings, but work needs it
+    - name: ClickUp
+      url: https://clickup.com/
+      note: Kept track of tasks at work
+      retired: true
     - name: iTerm
       url: https://iterm2.com/
       note: Served me well until I moved to Kitty
