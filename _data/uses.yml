@@ -4,7 +4,7 @@
 
 - key: gear
   column: 1
-  about: Computer, desk and audio
+  about: Computer, phone, desk and audio
   tools:
     - name: MacBook Pro 14″ M1 Pro
       url: https://s.shopee.co.id/8KgSlT9jmA
@@ -18,6 +18,8 @@
       note: Black
     - name: Custom desk
       note: 120 x 70 cm, 70 cm high
+    - name: POCO X8 Pro
+      note: Black, 12GB RAM, 512GB
     - name: iPad Mini 6
       url: https://s.shopee.co.id/5VMHOg6EwE
       note: WiFi 256GB, starlight
